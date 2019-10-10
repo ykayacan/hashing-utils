@@ -17,7 +17,7 @@ stages:
 jobs:
   include:
     - stage: test
-      script: ./gradlew check --no-daemon
+      script: ./gradlew clean check --no-daemon
     - stage: release
       script: ./gradlew bintrayUpload -x test --no-daemon
 
