@@ -1,11 +1,11 @@
 language: java
 
-#jdk:
-#  - openjdk8
-#  - openjdk11
+jdk:
+  - openjdk8
+  - openjdk11
 
-#install: true
-#script: true
+install: skip
+script: skip
 
 sudo: false
 
