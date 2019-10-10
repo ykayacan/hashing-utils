@@ -9,15 +9,15 @@ install: true
 sudo: false
 
 stages:
-  - name: build
+  - name: test
     if: type = pull_request
   - name: release
     if: type = push AND branch = master
 
 jobs:
   include:
-    - stage: build
-      script: ./gradlew build --no-daemon
+    - stage: test
+      script: ./gradlew check --no-daemon
     - stage: release
       script: ./gradlew bintrayUpload -x test --no-daemon
 
