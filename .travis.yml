@@ -18,9 +18,6 @@ stages:
 jobs:
   include:
     - stage: build
-      jdk:
-        - openjdk8
-        - openjdk11
       script: ./gradlew clean build --no-daemon
     - stage: release
       script: ./gradlew bintrayUpload -x test --no-daemon
