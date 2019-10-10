@@ -1,6 +1,6 @@
 language: java
 
-install: true
+install: skip
 
 stages:
   - name: build
