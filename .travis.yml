@@ -4,8 +4,7 @@ jdk:
   - openjdk8
   - openjdk11
 
-install: skip
-script: skip
+#install: true
 
 sudo: false
 
@@ -18,8 +17,10 @@ stages:
 jobs:
   include:
     - stage: build
+      install: skip
       script: ./gradlew clean build --no-daemon
     - stage: release
+      install: skip
       script: ./gradlew bintrayUpload -x test --no-daemon
 
 notifications:
