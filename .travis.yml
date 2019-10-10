@@ -4,7 +4,7 @@ jdk:
   - openjdk8
   - openjdk11
 
-#install: true
+install: true
 
 sudo: false
 
