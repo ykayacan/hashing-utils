@@ -4,7 +4,8 @@ jdk:
   - openjdk8
   - openjdk11
 
-install: skip
+install: true
+script: true
 
 sudo: false
 
