@@ -6,9 +6,9 @@ stages:
   - name: test
     if: type = pull_request
   - name: snapshot
-    if: type = push AND branch = master AND tag IS blank
+    if: type != pull_request AND branch = master AND tag IS blank
   - name: release
-    if: type = push AND branch = master AND tag IS present
+    if: type != pull_request AND branch = master AND tag IS present
 
 
 jobs:
