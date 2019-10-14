@@ -3,22 +3,25 @@ language: java
 install: skip
 
 stages:
-  - name: build
+  - name: test
     if: type = pull_request
+  - name: snapshot
+    if: type = push AND branch = master AND tag IS blank
   - name: release
-    if: |
-      type = push AND \
-      branch = master AND \
-      tag =~ ^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$
+    if: type = push AND branch = master AND tag IS present
+
 
 jobs:
   include:
-    - stage: build
+    - stage: test
       jdk: openjdk8
-      script: ./gradlew clean build --no-daemon
-    - stage: build
+      script: ./gradlew check --no-daemon
+    - stage: test
       jdk: openjdk11
-      script: ./gradlew clean build --no-daemon
+      script: ./gradlew check --no-daemon
+    - stage: snapshot
+      jdk: openjdk8
+      script: skip
     - stage: release
       jdk: openjdk8
       script: ./gradlew bintrayUpload -x test --no-daemon
