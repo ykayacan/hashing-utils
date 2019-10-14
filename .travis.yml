@@ -6,7 +6,7 @@ stages:
   - name: test
     if: type = pull_request
   - name: snapshot
-    if: type != pull_request AND branch = master AND tag IS blank
+    if: type = push AND branch = master
   - name: release
     if: type != pull_request AND branch = master AND tag IS present
 
@@ -21,7 +21,7 @@ jobs:
       script: ./gradlew check --no-daemon
     - stage: snapshot
       jdk: openjdk8
-      script: skip
+      script: install
     - stage: release
       jdk: openjdk8
       script: ./gradlew bintrayUpload -x test --no-daemon
