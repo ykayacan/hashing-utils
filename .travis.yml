@@ -23,11 +23,11 @@ jobs:
         if [ -n "$TRAVIS_TAG" ]; then
           echo "Deploying release build..."
           ./gradlew bintrayUpload -x test --no-daemon
-          echo "Deploying release build..."
+          echo "Deployed release build!"
         else
           echo "Deploying snapshot build..."
           ./gradlew check --no-daemon
-          echo "Deploying snapshot build..."
+          echo "Deployed snapshot build!"
         fi
 
 notifications:
