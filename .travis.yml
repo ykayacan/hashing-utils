@@ -18,7 +18,6 @@ jobs:
       script: ./gradlew check --no-daemon
     - stage: deploy
       jdk: openjdk8
-      before_script: ./gradlew check --no-daemon
       script: |
         if [ -n "$TRAVIS_TAG" ]; then
           echo "Deploying release build..."
