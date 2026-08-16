@@ -1,3 +1,5 @@
+
+
 # Hashing Utils
 
 ![Publish Release](https://github.com/ykayacan/hashing-utils/workflows/Publish%20Release/badge.svg)
@@ -22,6 +24,8 @@ A basic Java implementation of [Consistent Hashing](https://en.wikipedia.org/wik
 ### Latest Stable Releases
 
 ![GitHub release (latest by date)](https://img.shields.io/github/v/release/ykayacan/hashing-utils)
+
+Replace `LATEST_VERSION` with the version shown in the release badge above.
 
 #### Gradle
 
